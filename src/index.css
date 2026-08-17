@@ -1,0 +1,100 @@
+body {
+  margin: 0;
+  background: #061018;
+  color: #f7f4ee;
+  font-family: "Outfit", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1d4a58;
+  border-radius: 99px;
+}
+
+.mesh {
+  background:
+    radial-gradient(900px 500px at var(--mx, 70%) var(--my, 10%), rgba(64, 224, 208, 0.16), transparent 55%),
+    radial-gradient(700px 400px at 10% 80%, rgba(255, 165, 0, 0.1), transparent 50%),
+    radial-gradient(600px 400px at 90% 90%, rgba(0, 191, 255, 0.12), transparent 50%),
+    #061018;
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #fff6e4, #deb887 35%, #ffa500 70%, #fff1cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shimmer {
+  background: linear-gradient(110deg, transparent 20%, rgba(222, 184, 135, 0.45) 45%, transparent 70%);
+  background-size: 220% 100%;
+  animation: shimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+.orb {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+.glass {
+  background: rgba(8, 24, 34, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(222, 184, 135, 0.18);
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #40e0d0, #ffa500);
+  transition: width 0.35s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
